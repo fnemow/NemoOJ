@@ -11,6 +11,7 @@ SANDBOX_GUARD = 'nemo-sandbox/src/main/java/com/nemo/nemosandbox/security/RestAp
 GATEWAY_GUARD = 'OJ-backend-microservice/OJ-backend-gateway/src/main/java/com/nemo/OJbackendgateway/config/ReactiveSurfaceGuard.java'
 GUARDS = {COMMON_GUARD, SANDBOX_GUARD, GATEWAY_GUARD}
 FORBIDDEN = re.compile(r'\b(?:XsltView(?:Resolver)?|FragmentsRendering|RenderingResponse|ModelAndView|RouterFunctions?|DispatcherHandler)\b')
+HTML_BINDING = re.compile(r'\b(?:EscapedErrors|BindStatus|BindTag|(?:JspAware)?RequestContext)\b')
 
 
 def architecture_violations(root):
@@ -24,9 +25,12 @@ def architecture_violations(root):
     for module in ['OJ-backend-microservice', 'nemo-sandbox']:
         for path in (root / module).rglob('*.java'):
             rel = path.relative_to(root).as_posix()
-            if '/src/main/java/' not in rel or rel in GUARDS: continue
-            if FORBIDDEN.search(path.read_text(encoding='utf-8')):
+            if '/src/main/java/' not in rel: continue
+            source = path.read_text(encoding='utf-8')
+            if rel not in GUARDS and FORBIDDEN.search(source):
                 errors.append('Forbidden server rendering / functional web surface: ' + rel)
+            if HTML_BINDING.search(source):
+                errors.append('Forbidden HTML binding-error rendering surface: ' + rel)
     return errors
 
 

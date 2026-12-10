@@ -22,6 +22,7 @@
         <security.rabbitmq.version>5.37.0</security.rabbitmq.version>
         <security.httpclient5.version>5.6.3</security.httpclient5.version>
         <security.httpcore5.version>5.4.3</security.httpcore5.version>
+        <security.guava.version>33.7.2-jre</security.guava.version>
     </properties>
     <dependencies>
         <dependency>
@@ -102,6 +103,12 @@
                 <version>3.20.0</version>
             </dependency>
             <!-- Overrides precede the Boot BOM; imported BOM order is significant. -->
+            <dependency>
+                <groupId>com.google.guava</groupId>
+                <artifactId>guava-bom</artifactId>
+                <version>${security.guava.version}</version>
+                <type>pom</type><scope>import</scope>
+            </dependency>
             <dependency>
                 <groupId>com.fasterxml.jackson</groupId>
                 <artifactId>jackson-bom</artifactId>

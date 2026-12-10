@@ -1,14 +1,15 @@
-from datetime import date
+from datetime import date, timedelta
 import json
 from pathlib import Path
+from tempfile import TemporaryDirectory
 import unittest
-from security_gate import ROOT, FORBIDDEN, assess, architecture_violations
+from security_gate import ROOT, FORBIDDEN, GUARDS, assess, architecture_violations
 
 
 class SecurityGateTest(unittest.TestCase):
     def setUp(self):
         self.register = json.loads((ROOT / 'deploy/security/risk-register.json').read_text(encoding='utf-8'))
-        self.today = date(2026, 10, 19)
+        self.today = date.fromisoformat(self.register['expiresAt'])
         self.finding = {k:self.register['records'][0][k] for k in ('dependency', 'version', 'id')}
         self.finding['severity'] = 'CRITICAL'
 
@@ -25,7 +26,7 @@ class SecurityGateTest(unittest.TestCase):
             self.assertFalse(assess([finding], self.register, self.today, [])['passed'])
 
     def test_expired_review_or_broken_control_cannot_pass(self):
-        self.assertFalse(assess([self.finding], self.register, date(2026,11,19), [])['passed'])
+        self.assertFalse(assess([self.finding], self.register, self.today + timedelta(days=1), [])['passed'])
         self.assertFalse(assess([self.finding], self.register, self.today, ['Missing guard'])['passed'])
 
     def test_current_sources_obey_controls(self):
@@ -35,6 +36,22 @@ class SecurityGateTest(unittest.TestCase):
         for text in ['return FragmentsRendering.with("x");', 'new XsltViewResolver()', 'RouterFunctions.route()', 'ModelAndView result;']:
             self.assertIsNotNone(FORBIDDEN.search(text))
         self.assertIsNone(FORBIDDEN.search('SseEmitter.event().data(jsonPayload)'))
+
+    def test_html_binding_surface_fails_gate_even_for_a_reviewed_finding(self):
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            for name in GUARDS:
+                path = root / name
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text('package example;\n', encoding='utf-8')
+            path = root / 'nemo-sandbox/src/main/java/BindingView.java'
+            path.write_text('import org.springframework.web.servlet.support.BindStatus;', encoding='utf-8')
+            errors = architecture_violations(root)
+            self.assertEqual(
+                ['Forbidden HTML binding-error rendering surface: nemo-sandbox/src/main/java/BindingView.java'],
+                errors,
+            )
+            self.assertFalse(assess([self.finding], self.register, self.today, errors)['passed'])
 
 
 if __name__ == '__main__': unittest.main()
