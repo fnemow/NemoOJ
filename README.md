@@ -11,7 +11,7 @@
 ![Python](https://img.shields.io/badge/Python-3.12%20%7C%20LangGraph-3776ab)
 ![Docker](https://img.shields.io/badge/Sandbox-Docker%20%2B%20cgroup%20v2-2496ed)
 
-[在线站点](https://fw-nemo.cn) · [核心特性](#-核心特性) · [系统架构](#-系统架构) · [本地构建](#-本地构建与测试) · [部署指南](#-部署指南) · [文档索引](#-文档索引)
+[在线站点](https://www.fw-nemo.cn/) · [核心特性](#-核心特性) · [系统架构](#-系统架构) · [本地构建](#-本地构建与测试) · [部署指南](#-部署指南) · [文档索引](#-文档索引)
 
 </div>
 
@@ -21,7 +21,7 @@
 
 **NemoOJ** 是一个面向算法学习与代码评测的微服务架构在线判题系统（Online Judge）。平台支持 **Java 8**、**Python 3.12** 与 **C++17** 三种语言及 **ACM / 核心代码（FUNCTION）** 双模式评测，底层基于 Docker 容器与宿主机 cgroup v2 实现严格资源隔离，并集成基于 **LangGraph** 的异步 AI 辅助学习工作流（代码诊断分析、个性化刷题计划、私人题目生成与沙箱交叉验证、站点问答助手）。
 
-> 在线访问：**[https://fw-nemo.cn](https://fw-nemo.cn)**
+> 在线访问：**[https://www.fw-nemo.cn/](https://www.fw-nemo.cn/)**
 
 ---
 
