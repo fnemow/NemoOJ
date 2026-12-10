@@ -80,5 +80,5 @@ venv/
 *.p12
 *.pfx
 
-# Personal learning materials stay local.
-/record/tutorials/
+# Personal learning materials and study/process records stay local.
+/record/

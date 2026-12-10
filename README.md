@@ -85,7 +85,7 @@ flowchart LR
 | [`nemo-agent/`](nemo-agent) | 异步 AI Agent 服务与离线/线上业务测评工具 | Python 3.12, LangChain 1.x, LangGraph, `aio-pika` |
 | [`deploy/`](deploy) | Compose 编排、SQL 迁移（`V1`–`V22`）、运行时镜像与运维脚本 | Docker Compose, Nginx, WireGuard, HAProxy |
 | [`build/`](build) | 构建基线文档、Maven 镜像配置与本地辅助脚本 | `maven-settings.xml`, OSV 安全扫描 |
-| [`doc/`](doc)、[`record/`](record) | 系统设计文档、结构模板说明与性能优化记录 | 架构与验收资料 |
+| [`doc/`](doc) | 结构模板说明、自定义数据结构与专题实现文档 | 技术文档 |
 
 ---
 
@@ -206,11 +206,11 @@ python -m nemo_agent.evaluation run --mode mock --split all --out build/eval-dem
 | 主题 | 文档 |
 | :--- | :--- |
 | 构建基线与分层测试 | [`build/README.md`](build/README.md) |
-| 多语言运行时与沙箱验收 | [`record/introduction/MultiLanguage.md`](record/introduction/MultiLanguage.md) · [`deploy/runtimes/README.md`](deploy/runtimes/README.md) |
-| RabbitMQ 与判题幂等调度 | [`record/introduction/RabbitMQ.md`](record/introduction/RabbitMQ.md) |
-| AI Agent 架构与业务测评 | [`record/introduction/AIAgentImplementationDesign.md`](record/introduction/AIAgentImplementationDesign.md) · [`nemo-agent/evaluation/BUSINESS_EVALUATION.md`](nemo-agent/evaluation/BUSINESS_EVALUATION.md) |
-| 前端设计规范与接口契约 | [`nemo-frontend/README.md`](nemo-frontend/README.md) · [`record/introduction/FrontendDesign.md`](record/introduction/FrontendDesign.md) |
-| ACM 模板与自定义数据结构 | [`doc/ACMInputOutputTemplates.md`](doc/ACMInputOutputTemplates.md) · [`doc/DataStructureTemplates.md`](doc/DataStructureTemplates.md) |
+| 多语言运行时与沙箱验收 | [`deploy/runtimes/README.md`](deploy/runtimes/README.md) |
+| AI Agent 业务测评说明 | [`nemo-agent/evaluation/BUSINESS_EVALUATION.md`](nemo-agent/evaluation/BUSINESS_EVALUATION.md) |
+| 前端开发与接口契约 | [`nemo-frontend/README.md`](nemo-frontend/README.md) |
+| ACM 模板与自定义数据结构 | [`doc/ACMInputOutputTemplates.md`](doc/ACMInputOutputTemplates.md) · [`doc/DataStructureTemplates.md`](doc/DataStructureTemplates.md) · [`doc/CustomDataStructureImplementation.md`](doc/CustomDataStructureImplementation.md) |
+| 站点助手与安全修复专题 | [`doc/SiteAssistantImplementationAndAcceptance.md`](doc/SiteAssistantImplementationAndAcceptance.md) · [`doc/SecurityDependencyRemediation.md`](doc/SecurityDependencyRemediation.md) |
 | 单机 / 双机 / 公网部署与运维 | [`deploy/DEPLOY.md`](deploy/DEPLOY.md) · [`deploy/TWO_HOST_DEPLOY.md`](deploy/TWO_HOST_DEPLOY.md) · [`deploy/RUNBOOK.md`](deploy/RUNBOOK.md) |
 
 ---
